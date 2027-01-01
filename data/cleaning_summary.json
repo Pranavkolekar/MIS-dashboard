@@ -1,0 +1,131 @@
+{
+  "raw_student_rows": 185,
+  "raw_aspect_records": 1110,
+  "exact_duplicate_rows_detected": 12,
+  "normalized_duplicate_rows_removed": 14,
+  "cleaned_student_rows": 171,
+  "cleaned_aspect_records": 1026,
+  "valid_labeled_aspect_records": 1021,
+  "missing_label_aspect_records": 5,
+  "duplicate_groups": [
+    {
+      "excel_rows": [
+        10,
+        11,
+        26
+      ],
+      "count": 3
+    },
+    {
+      "excel_rows": [
+        23,
+        24
+      ],
+      "count": 2
+    },
+    {
+      "excel_rows": [
+        29,
+        43,
+        53,
+        73,
+        81,
+        83,
+        89,
+        93,
+        137,
+        143
+      ],
+      "count": 10
+    },
+    {
+      "excel_rows": [
+        37,
+        40
+      ],
+      "count": 2
+    },
+    {
+      "excel_rows": [
+        112,
+        125
+      ],
+      "count": 2
+    }
+  ],
+  "missing_label_cells": [
+    {
+      "student_id": "STU-156",
+      "raw_excel_row": 157,
+      "aspect": "coursecontent",
+      "clean_comment": "Content of courses are good, these are very knowledgeable, depth of course is also there but sometimes proper course material is not there."
+    },
+    {
+      "student_id": "STU-181",
+      "raw_excel_row": 182,
+      "aspect": "examination",
+      "clean_comment": "exam pattern is good and marks distribution is also good but paper checking is too hard"
+    },
+    {
+      "student_id": "STU-106",
+      "raw_excel_row": 107,
+      "aspect": "library_facilities",
+      "clean_comment": "very good"
+    },
+    {
+      "student_id": "STU-139",
+      "raw_excel_row": 140,
+      "aspect": "library_facilities",
+      "clean_comment": "good but timings should be 24hrs"
+    },
+    {
+      "student_id": "STU-181",
+      "raw_excel_row": 182,
+      "aspect": "library_facilities",
+      "clean_comment": "good"
+    }
+  ],
+  "suspected_label_anomalies_flagged": [
+    {
+      "student_id": "STU-013",
+      "raw_excel_row": 14,
+      "aspect": "labwork",
+      "raw_label": -1,
+      "clean_comment": "lab improves practical knowledge",
+      "reason": "Negative label (-1) paired with overtly positive text"
+    },
+    {
+      "student_id": "STU-149",
+      "raw_excel_row": 150,
+      "aspect": "labwork",
+      "raw_label": 1,
+      "clean_comment": "very bad",
+      "reason": "Positive label (+1) paired with overtly negative text"
+    },
+    {
+      "student_id": "STU-185",
+      "raw_excel_row": 186,
+      "aspect": "library_facilities",
+      "raw_label": -1,
+      "clean_comment": "They is no problem with them",
+      "reason": "Negative label (-1) paired with overtly positive text"
+    },
+    {
+      "student_id": "STU-114",
+      "raw_excel_row": 115,
+      "aspect": "extracurricular",
+      "raw_label": 0,
+      "clean_comment": "Poor",
+      "reason": "Neutral label (0) paired with overtly negative text"
+    }
+  ],
+  "cleaning_decisions": [
+    "Renamed duplicate and whitespace-padded Excel headers positionally to canonical aspect_label / aspect_text columns.",
+    "Saved unmodified raw snapshot in data/raw_student_feedback.csv before transformations.",
+    "Removed 14 normalized duplicate student submissions (12 exact raw copies + 2 case/whitespace copies), retaining 171 unique student responses and recording merged Excel row IDs.",
+    "Preserved 5 missing polarity labels as explicit nulls (has_missing_label=True) instead of fabricating ground truth via mode imputation.",
+    "Flagged 4 suspected label-text anomalies (is_label_anomaly_suspect=True) for transparent inspection without overwriting original labels.",
+    "Cleaned whitespace, embedded newlines, and ALL-CAPS shouting in display text while retaining negation tokens and correcting domain typos in ml_text.",
+    "Preserved long detailed text responses (outliers in word count) as high-value qualitative feedback and segmented them via detail_tier."
+  ]
+}
